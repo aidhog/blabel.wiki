@@ -62,8 +62,10 @@ If you wish to include **blabel** as a package in your code, I would advise to c
 
 * The package assumes that the RDF graph in question can be loaded into memory and shallow copied a few times. How many times depends on the complexity of the underlying structure.
 * The algorithm is exponential. However, exponential cases are very unlikely to occur in practice (see the paper above for performance details; for example, it can compute a labelling on a clique with k=55 in under 10 minutes; real-world graphs are seemingly unlikely to be complicated or uniform enough to cause real trouble).
+* The algorithm uses hashing. Hash collisions can happen. Assuming an ideal hashing function, at 128 bits, it's unlikely to be an issue in practice (see the paper for more details). However, some of the hashing functions are less ideal that others and for large and very uniform graphs, hash collisions can occur. The code tries to detect when this happens and recover deterministically and in general, but the point remains: unforeseen hash collisions *may* occur in rare/strange/unlucky cases.
+* If you want the results to be consistent across multiple instances, of course you will have to use the same settings and possibly even the same version! At the moment, there is no guarantee that different versions will produce, e.g., the same Skolem IRIs.
 * The package is based on the [nxparser](https://code.google.com/p/nxparser/) package, which is a homebrew parser for N-Triples and related formats. The parser is designed to be simple and fast, but may not compliant in some minor respects. It does not validate input nor output and may not be up-to-date with changes in RDF 1.1.
-* I am not a software engineer. This is research code. I tried to keep it fairly clean but modern conveniences such as unit tests or Maven are not included in the package. Likewise there might be bugs in the interface (which I haven't tested thoroughly).
+* I am not a software engineer. This is research code. I tried to keep it fairly clean in the interest of making my own life easy but modern conveniences such as unit tests or Maven are not included in the package. Likewise there might be bugs in the command-line interface (which I've tested a bit but not thoroughly).
 
 ## Contributions
 
@@ -71,7 +73,9 @@ If you would like to contribute something to the package, let me know! There's a
 
 * Maven-ising the package and dependencies
 * Integration with Jena and/or Sesame
-* Maybe better documentation with JavaDoc.
+* Maybe better documentation with JavaDoc
+
+I guess it all depends on how much demand there is for something like **blabel**. :)
 
 ## Licence and Dependencies
 
