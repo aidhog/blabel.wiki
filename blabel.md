@@ -30,11 +30,13 @@ One can also chose to output blank nodes (`-b`) or IRIs (default) to replace the
 
 There are two other options that are a little more complex to explain and relate to how the labels are scoped. An RDF graph can contain multiple blank node partitions with a partition for each connected set of blank nodes. By default, blank nodes are labelled uniquely for the input graph. But one can also choose to label uniquely per partition (`-upp`). Also, multiple isomorphic blank node partitions may exist in an RDF graph; by default these are distinguished, but one can choose to have these removed from the input (`-ddp`).
 
+With respect to these last two options, consider the following RDF graph:
 
-> _:a \<p\> _:b .
-> _:b <p> _:c .
-> _:c <p> _:a .
-> _:x <p> _:y .
-> _:y <p> _:z .
-> _:z <p> _:x .
-> <u> <p> <v> .
+    _:a <p> _:b .
+    _:b <p> _:c .
+    _:c <p> _:a .
+    _:x <p> _:y .  
+    _:y <p> _:z .
+    _:z <p> _:x .
+    <u> <p> <v> .
+
