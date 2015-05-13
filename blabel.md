@@ -16,7 +16,7 @@ Aidan Hogan. "[Skolemising Blank Nodes while Preserving Isomorphism](http://aida
 
 The paper also provides details of performance experiments which show that it should be efficient in practice.
 
-## Use
+## Command-line Use
 
 In the `cl.uchile.dcc.skolem.cli` package, a main method is included to skolemise an RDF graph. Help can be found by calling the method without arguments or by entering `-h` as an argument.
 
@@ -40,3 +40,43 @@ With respect to these last two options, consider the following RDF graph:
     _:z <p> _:x .
     <u> <p> <v> .
 
+The first three triples form one "partition" based on connected blank nodes, triples 4–6 form a second partition, and the last triple forms a ground partition.
+
+The algorithm looks at each non-ground partition separately and will generate labels unique to that partition modulo isomorphism. Thus initially, if two non-ground partitions are isomorphic (i.e., they can be made equal by a one-to-one relabelling of blank nodes), they will have the same blank node labels. Otherwise they will share no labels.
+
+The default behaviour (without setting `-upp` or `-ddp`) is that if two or more isomorphic partitions are found, they are distinguished by hashing in a sequential ID to identify each partition. As a final step, a hash of the entire graph (including the ground information) is computed and muxed with all the blank node labels. Thus the labels computed are unique to the entire graph modulo isomorphism.
+
+If `-dpp` is set, then the partitions are not distinguished, the labels computed are the same, and only one copy of each isomorphic partition is preserved. In effect, the output would be the same for the above graph with or without the first three triples if `-dpp` is set.
+
+If `-upp` is set, the entire graph is not hashed, rather labels are unique to the partition. In effect, the output would be the same for the above graph with or without the final ground triple if `-upp` is set.
+
+So `-dpp` removes isomorphic partitions and `-upp` labels blank nodes on the scope of a partition rather than a graph.
+
+Which you choose depends on the scenario. Hopefully if you understand the options, you will know which one is best for you.
+
+## Software re-use
+
+If you wish to include **blabel** as a package in your code, I would advise to check the `LabelRDFGraph` class for an example on how to initialise, envoke and get the results from the `CanonicalLabelling` class.
+
+## Known limitations
+
+* The package assumes that the RDF graph in question can be loaded into memory and shallow copied a few times. How many times depends on the complexity of the underlying structure.
+* The algorithm is exponential. However, exponential cases are very unlikely to occur in practice (see the paper above for performance details; for example, it can compute a labelling on a clique with k=55 in under 10 minutes; real-world graphs are seemingly unlikely to be complicated or uniform enough to cause real trouble).
+* The package is based on the [nxparser](https://code.google.com/p/nxparser/) package, which is a homebrew parser for N-Triples and related formats. The parser is designed to be simple and fast, but may not compliant in some minor respects. It does not validate input nor output and may not be up-to-date with changes in RDF 1.1.
+* I am not a software engineer. This is research code. I tried to keep it fairly clean but modern conveniences such as unit tests or Maven are not included in the package. Likewise there might be bugs in the interface (which I haven't tested thoroughly).
+
+## Contributions
+
+If you would like to contribute something to the package, let me know! There's a couple of things I'd love to see done but don't have the bandwidth/expertise to jump into myself:
+
+* Maven-ising the package and dependencies
+* Integration with Jena and/or Sesame
+* Maybe better documentation with JavaDoc.
+
+## Licence and Dependencies
+
+The package is available under an Apache Licence 2.0. The package also uses three external packages:
+
+* Apache CLI (Apache License 2.0) for Command Line Interfaces.
+* Guava (Apache License 2.0) for hashing implementations.
+* NxParser (New BSD License) for parsing and data model.
