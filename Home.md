@@ -54,6 +54,12 @@ So `-dpp` removes isomorphic partitions and `-upp` labels blank nodes on the sco
 
 Which you choose depends on the scenario. Hopefully if you understand the options, you will know which one is best for you.
 
+An example argument list for the class might be:
+
+     -i input.nt.gz -igz -o output.nt.gz -ogz -s 3 -p http://skolem.com/.well-known/genid/
+
+This gives the input file, the output file, states that the input is GZipped, the output should be GZipped, to use `SHA256` and to append the labels to a Skolem IRI prefix in a form recommended by [RDF 1.1](http://www.w3.org/TR/rdf11-concepts/#section-skolemization).
+
 ## Software re-use
 
 If you wish to include **blabel** as a package in your code, I would advise to check the `LabelRDFGraph` class for an example on how to initialise, envoke and get the results from the `CanonicalLabelling` class.
