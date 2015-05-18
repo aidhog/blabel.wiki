@@ -48,7 +48,7 @@ The default behaviour (without setting `-upp` or `-ddp`) is that if two or more 
 
 If `-dpp` is set, then the partitions are not distinguished, the labels computed are the same, and only one copy of each isomorphic partition is preserved. In effect, the output would be the same for the above graph with or without the first three triples if `-dpp` is set.
 
-If `-upp` is set, the entire graph is not hashed, rather labels are unique to the partition. In effect, the output would be the same for the above graph with or without the final ground triple if `-upp` is set.
+If `-upp` is set, the entire graph is not hashed, rather labels are unique to the partition. For example, the final ground triple will not affect the labels of the blank nodes if `-upp` is set. In fact, no data outside the partition will affect the labels of blank nodes in that partition.
 
 So `-dpp` removes isomorphic partitions and `-upp` labels blank nodes on the scope of a partition rather than a graph.
 
