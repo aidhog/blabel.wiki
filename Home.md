@@ -66,6 +66,7 @@ If you wish to include **blabel** as a package in your code, I would advise to c
 * If you want the results to be consistent across multiple instances, of course you will have to use the same settings and possibly even the same version! At the moment, there is no guarantee that different versions will produce, e.g., the same Skolem IRIs.
 * The package is based on the [nxparser](https://code.google.com/p/nxparser/) package, which is a homebrew parser for N-Triples and related formats. The parser is designed to be simple and fast, but may not compliant in some minor respects. It does not validate input nor output and may not be up-to-date with changes in RDF 1.1.
 * I am not a software engineer. This is research code. I tried to keep it fairly clean in the interest of making my own life easy but modern conveniences such as unit tests or Maven are not included in the package. Likewise there might be bugs in the command-line interface (which I've tested a bit but not thoroughly).
+* I can only offer limited support for the package. Generally it is offered as is, but please if you do find issues, log them in the issue tracker.
 
 ## Contributions
 
