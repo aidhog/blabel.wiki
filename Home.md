@@ -4,7 +4,7 @@
 
 Uses of the package include (but are not limited to):
 
-1. Skolemising blank nodes in an RDF graph such that the Skolems correspond for isomorphic RDF graphs.
+1. [Skolemising blank nodes in an RDF graph](http://www.w3.org/TR/rdf11-concepts/#section-skolemization) such that the Skolems correspond for [isomorphic RDF graphs](http://www.w3.org/TR/rdf11-concepts/#graph-isomorphism).
 2. Computing a canonical hash/signature for an RDF graph that is unique modulo isomorphism.
 3. Detecting isomorphic RDF graphs from a large set of graphs without requiring pairwise comparison.
 
